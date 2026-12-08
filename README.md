@@ -35,8 +35,9 @@ swift run                 # build and launch
 
 ## Share it as a .dmg
 
-Pushing a version tag (`git tag v1.1 && git push origin v1.1`) makes GitHub build the `.dmg` on a Mac
-and publish it on the Releases page (see `.github/workflows/release.yml`). To build one yourself:
+Publishing a release on GitHub (**Releases → Draft a new release**, with a tag like `v1.1`) makes
+GitHub build the `.dmg` on a Mac and attach it to that release (see `.github/workflows/release.yml`).
+Install instructions to paste into the release are in `.github/release-notes.md`. To build one yourself:
 
 ```bash
 ./scripts/make-dmg.sh                 # build/Sweep-1.0.dmg (set VERSION=1.1 for later releases)
