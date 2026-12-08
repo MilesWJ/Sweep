@@ -1,6 +1,4 @@
-# When you publish a release on GitHub (Releases → Draft a new release, with a
-# tag like v1.1), this builds Sweep on a GitHub-hosted Mac and attaches the
-# .dmg to that release so anyone can download it.
+# Builds Sweep.dmg and attaches it to each published release.
 name: Release
 
 on:
