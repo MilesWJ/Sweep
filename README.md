@@ -1,5 +1,8 @@
 # Sweep
 
+**[Download the latest version](https://github.com/MilesWJ/Sweep/releases/latest)**: open the `.dmg` and drag Sweep into Applications.
+The first time you open it, go to System Settings → Privacy & Security and click **Open Anyway** (Sweep isn't notarized by Apple yet).
+
 A native macOS cleaner in SwiftUI, in the spirit of CleanMyMac.
 
 The look is deliberately minimal: one 14 pt system font, primary and muted text, no boxes or
@@ -31,6 +34,9 @@ swift run                 # build and launch
 ```
 
 ## Share it as a .dmg
+
+Pushing a version tag (`git tag v1.1 && git push origin v1.1`) makes GitHub build the `.dmg` on a Mac
+and publish it on the Releases page (see `.github/workflows/release.yml`). To build one yourself:
 
 ```bash
 ./scripts/make-dmg.sh                 # build/Sweep-1.0.dmg (set VERSION=1.1 for later releases)

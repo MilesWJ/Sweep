@@ -1,0 +1,28 @@
+# Builds Sweep on a GitHub-hosted Mac and publishes the .dmg as a release.
+# To make a new release: create and push a version tag, e.g.
+#   git tag v1.1 && git push origin v1.1
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build Sweep.dmg
+        run: VERSION="${GITHUB_REF_NAME#v}" ./scripts/make-dmg.sh
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" build/Sweep-*.dmg \
+            --title "Sweep $GITHUB_REF_NAME" \
+            --notes-file .github/release-notes.md
