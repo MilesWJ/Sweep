@@ -24,10 +24,16 @@ struct JunkView: View {
                     .disabled(model.isWorking || model.selectedTotal == 0)
                     .padding(.top, 10)
             }
-            Text(model.isWorking ? "Scanning…" : (model.message ?? "You can put anything back from the Trash until you empty it."))
-                .foregroundStyle(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
-                .padding(.top, model.hasScanned ? 0 : 10)
+            Group {
+                if model.isWorking {
+                    ScanningText()
+                } else {
+                    Text(model.message ?? "You can put anything back from the Trash until you empty it.")
+                }
+            }
+            .foregroundStyle(.secondary)
+            .fixedSize(horizontal: false, vertical: true)
+            .padding(.top, model.hasScanned ? 0 : 10)
         } content: {
             if model.hasScanned {
                 SectionBlock("Found") {

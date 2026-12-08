@@ -30,7 +30,10 @@ struct DashboardView: View {
             .buttonStyle(TextActionStyle())
             .disabled(isScanning)
             .padding(.top, 10)
-            Text(isScanning ? "Scanning…" : lastScanText).foregroundStyle(.secondary)
+            Group {
+                if isScanning { ScanningText() } else { Text(lastScanText) }
+            }
+            .foregroundStyle(.secondary)
         } content: {
             SectionBlock("Storage") {
                 LazyVGrid(columns: spreadColumns(minimum: 180), alignment: .leading, spacing: 22) {

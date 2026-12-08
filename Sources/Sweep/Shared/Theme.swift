@@ -144,3 +144,19 @@ struct LabeledValue: View {
 func spreadColumns(minimum: CGFloat) -> [GridItem] {
     [GridItem(.adaptive(minimum: minimum), spacing: 48, alignment: .topLeading)]
 }
+
+/// "Scanning" with dots that count up (., .., ...) and start over. The missing
+/// dots are drawn invisibly so the text never shifts as they change.
+struct ScanningText: View {
+    var label = "Scanning"
+
+    var body: some View {
+        TimelineView(.periodic(from: .now, by: 0.4)) { context in
+            let dots = Int(context.date.timeIntervalSinceReferenceDate / 0.4) % 4
+            Text(label)
+                + Text(String(repeating: ".", count: dots))
+                + Text(String(repeating: ".", count: 3 - dots)).foregroundColor(.clear)
+        }
+        .accessibilityLabel("\(label)…")
+    }
+}
